@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：南北朝と室町幕府の成立</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #7c2d12 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-torii-gate"></i> 高校日本史探究 プリントNo.24 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>南北朝と室町幕府の成立 クイズ</span>
+        </h1>
+        <p class="text-amber-100 text-xs md:text-sm mt-1">鎌倉幕府滅亡・建武の新政・観応の擾乱・守護領国制・足利義満の政治と幕府機構・財政を完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-amber-700 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-crown"></i><i class="fa-solid fa-chess-rook"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">南北朝と室町幕府の成立 マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                全20問の4択形式問題です。<br>
+                プリントNo.24の重要事項（両統迭立・正中と元弘の変・建武の新政と二条河原落書・中先代の乱・建武式目と二頭政治・観応の擾乱・守護領国制と半済令／守護請・足利義満の守護弾圧と南北朝合体・三管領四職・鎌倉府・幕府財政）を完全網羅！
+            </p>
+
+            <div class="bg-amber-50/90 rounded-2xl p-4 mb-6 text-left border border-amber-200">
+                <h3 class="font-bold text-amber-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-amber-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 室町幕府の仕組み・守護弾圧年表・幕府財政がひと目でわかる要点カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-800 to-amber-700 hover:from-indigo-700 hover:to-amber-600 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-amber-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-indigo-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-indigo-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-indigo-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-amber-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-amber-800 tracking-wider uppercase">南北朝と室町幕府の成立 (No.24)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-amber-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-amber-50/90 rounded-2xl p-5 mb-5 border border-amber-200">
+                <div class="text-xs text-amber-800 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-amber-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-amber-800">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-amber-900">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-indigo-800 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント24要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-amber-100/80 text-xs">
+        高校日本史探究 授業プリントNo.24「南北朝と室町幕府の成立」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-amber-700"></i> 南北朝と室町幕府の成立（No.24）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント24の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">⚔️ 1. 鎌倉幕府の滅亡と建武の新政（1333〜1336）</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>両統迭立</b>：後深草天皇系の<b>持明院統</b>（長講堂領）と亀山天皇系の<b>大覚寺統</b>（八条院領）が交代で即位。大覚寺統の<b>後醍醐天皇</b>が1318年に即位して天皇親政を開始。</li>
+                        <li><b>討幕運動</b>：得宗・北条高時と内管領・<b>長崎高資</b>の専横に対し、<b>正中の変（1324）</b>・<b>元弘の変（1331）</b>で計画発覚。後醍醐天皇の隠岐配流後、護良親王・楠木正成らの挙兵に続き、<b>足利高氏</b>の六波羅探題攻略、<b>新田義貞</b>の鎌倉攻略で1333年幕府滅亡。</li>
+                        <li><b>建武の新政</b>：院政・摂関を廃止し<b>綸旨</b>による裁断。中央に<b>記録所・雑訴決断所</b>、地方に<b>鎌倉将軍府</b>（足利直義・成良親王）・<b>陸奥将軍府</b>（北畠顕家・義良親王）と国司・守護の併置。「<b>二条河原落書</b>」に風刺され、<b>中先代の乱（1335）</b>を機に足利尊氏が離反し崩壊。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🏯 2. 南北朝の動乱と守護領国制</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>室町幕府創設と二頭政治</b>：1336年<b>建武式目</b>発布・光明天皇擁立（北朝）vs 後醍醐天皇の吉野遷幸（南朝）。1338年征夷大将軍就任。尊氏（軍事・恩賞＝主従制的支配権）と弟・直義（政務・裁判＝統治制的支配権）の二頭政治→<b>観応の擾乱（1350〜52）</b>（尊氏・高師直 vs 直義・直冬）へ発展。</li>
+                        <li><b>守護領国制の形成</b>：大犯三ヵ条に加え<b>刈田狼藉</b>の検断・<b>使節遵行</b>権を獲得。<b>半済令</b>（1352年観応令・1368年応安令）・<b>守護請</b>・守護段銭／棟別銭の賦課・国人の被官化により守護大名へ成長（抵抗する国人一揆や農村の惣も形成）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-rose-50 rounded-xl border border-rose-200">
+                    <span class="font-bold text-rose-900 block mb-1">👑 3. 室町幕府の全盛と機構・財政</span>
+                    <ul class="list-disc list-inside space-y-1 text-rose-950">
+                        <li><b>3代足利義満の施策</b>：管領・細川頼之の補佐を受け、<b>土岐康行の乱（1390）</b>・<b>明徳の乱（1391・山名氏清）</b>・<b>応永の乱（1399・大内義弘）</b>で有力守護を弾圧。<b>花の御所</b>造営（1378）、<b>南北朝合体</b>（1392・後亀山→後小松）、太政大臣就任（1394）、日明貿易開始（1401）。</li>
+                        <li><b>幕府機構と財政</b>：直轄軍の<b>奉公衆</b>、将軍補佐の<b>管領（三管領：細川・斯波・畠山）</b>、侍所所司の<b>四職（赤松・一色・山名・京極）</b>。地方は<b>鎌倉府</b>（鎌倉公方＝足利基氏子孫世襲＋関東管領＝上杉氏世襲、関東10カ国管轄）、九州探題（今川了俊）。財政は<b>御料所</b>のほか、<b>段銭・棟別銭・土倉役・酒屋役・関銭・津料・抽分銭・分一銭</b>など商工業・金融課税に依存。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解ファンファーレチャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(523.25, 'triangle', now, 0.14, 0.25);        // C5
+                this.playTone(659.25, 'triangle', now + 0.08, 0.14, 0.25); // E5
+                this.playTone(783.99, 'triangle', now + 0.16, 0.14, 0.25); // G5
+                this.playTone(1046.50, 'sine', now + 0.24, 0.4, 0.28);     // C6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(155.56, 'sawtooth', now, 0.2, 0.2);          // D#3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-indigo-800';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.24)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 皇統の分裂と両統迭立 (No.24)",
+                question: "鎌倉時代後期、後嵯峨天皇の皇子の系統が2つに分裂して交代で皇位を継承する「両統迭立（りょうとうてつりつ）」となった。その2つの皇統と経済基盤（皇室領荘園群）の正しい組み合わせはどれか？",
+                correctAnswer: "持明院統（後深草天皇系・長講堂領） ／ 大覚寺統（亀山天皇系・八条院領）",
+                dummyAnswers: [
+                    "持明院統（亀山天皇系・八条院領） ／ 大覚寺統（後深草天皇系・長講堂領）",
+                    "持明院統（後醍醐天皇系・殿下渡領） ／ 大覚寺統（光厳天皇系・関東御領）",
+                    "持明院統（後深草天皇系・八条院領） ／ 大覚寺統（亀山天皇系・長講堂領）"
+                ],
+                explanation: "後深草天皇の系統が持明院統（後白河法皇ゆかりの長講堂領を継承）、亀山天皇の系統が大覚寺統（鳥羽上皇の皇女・八条院ゆかりの八条院領を継承）となり、幕府の仲介で交互に即位する両統迭立が行われました。"
+            },
+            {
+                category: "2. 後醍醐天皇の親政と討幕計画 (No.24)",
+                question: "1318年に即位した後醍醐天皇の政治と、鎌倉幕府滅亡までの経緯に関する説明として、誤っているものはどれか？",
+                correctAnswer: "後醍醐天皇は院政をさらに強化し、摂政・関白を置いて伝統的な貴族政治を復活させた。",
+                dummyAnswers: [
+                    "後醍醐天皇は院政を停止して天皇親政を行い、記録所を再興して吉田定房・万里小路宣房・北畠親房らの人材を登用した。",
+                    "1324年の正中の変で討幕計画が発覚して日野資朝らが処罰され、1331年の元弘の変では後醍醐天皇が隠岐に流されて持明院統の光厳天皇が即位した。",
+                    "護良親王や河内の悪党・楠木正成らの挙兵に続き、足利高氏が六波羅探題を攻略し、新田義貞が鎌倉を攻略して1333年に鎌倉幕府は滅亡した。"
+                ],
+                explanation: "後醍醐天皇は「延喜・天暦の治」を理想とし、院政や摂政・関白を廃止して天皇自らが政務を執る「天皇親政」を行いました。また当時は得宗・北条高時のもとで内管領・長崎高資が専横を振るい、幕府への不満が高まっていました。"
+            },
+            {
+                category: "3. 建武の新政の政治組織 (No.24)",
+                question: "1333年に開始された後醍醐天皇の「建武の新政」における政治組織に関する説明として、誤っているものはどれか？",
+                correctAnswer: "全国の軍事・警察権を統括するため、京都に幕府と同じ「侍所」と「六波羅探題」を再置した。",
+                dummyAnswers: [
+                    "天皇親政のもと、政治の決定は天皇直属の命令書である「綸旨（りんじ）」によって行われた。",
+                    "中央には重要政務を扱う「記録所」、所領訴訟を扱う「雑訴決断所」、武士を統制する「武者所」などが置かれた。",
+                    "地方には足利直義・成良親王の「鎌倉将軍府」と北畠顕家・義良親王の「陸奥将軍府」が置かれ、諸国には国司と守護が併置された。"
+                ],
+                explanation: "建武の新政では公家と武士を併用する「公武併用」の体制がとられましたが、六波羅探題は廃止され、地方には鎌倉将軍府・陸奥将軍府のほか、各国に公家から任命する国司と武家から任命する守護が併置されました。"
+            },
+            {
+                category: "4. 建武の新政の混乱と崩壊 (No.24)",
+                question: "「此頃都ニハヤル物 夜討 強盗 謀綸旨…」の書き出しで始まり、建武の新政の混乱や風俗を風刺した史料と、1335年に北条高時の遺児・北条時行が鎌倉を一時占領した反乱の組み合わせとして正しいものはどれか？",
+                correctAnswer: "二条河原落書（にじょうがわらのらくしょ） ／ 中先代の乱（なかせんだいのらん）",
+                dummyAnswers: [
+                    "二条河原落書 ／ 観応の擾乱（かんのうのじょうらん）",
+                    "尾張国郡司百姓等解 ／ 宝治合戦（ほうじかっせん）",
+                    "御成敗式目唯浄裏書 ／ 霜月騒動（しもつきそうどう）"
+                ],
+                explanation: "京都の二条河原に掲げられた「二条河原落書」は、新政の混乱（謀綸旨・恩賞の不公平・大内裏造営の負担など）を痛烈に風刺しました。1335年の中先代の乱の鎮圧を機に、足利尊氏が後醍醐天皇に反旗を翻して新政は崩壊しました。"
+            },
+            {
+                category: "5. 室町幕府の創設と建武式目・南北朝分立 (No.24)",
+                question: "1336年、京都に入った足利尊氏が是円（中原章賢）らに諮問して制定し、幕府開設の意思と施政方針（鎌倉ではなく京都に幕府を置くこと、質素倹約、守護の登用など）を示した全17箇条の法令は何か？",
+                correctAnswer: "建武式目（けんむしきもく）",
+                dummyAnswers: [
+                    "御成敗式目（ごせいばいしきもく）",
+                    "建武年中行事（けんむねんじゅうぎょうじ）",
+                    "禁中並公家諸法度（きんちゅうならびにくげしょはっと）"
+                ],
+                explanation: "1336年に発布された「建武式目」は、法令集ではなく幕府の基本施政方針を示したもので、基本法典としては鎌倉幕府の「御成敗式目」が継承されました。同年、尊氏は光明天皇を擁立（北朝）し、吉野に逃れた後醍醐天皇（南朝）との南北朝動乱が始まりました。"
+            },
+            {
+                category: "6. 足利政権の二頭政治と観応の擾乱 (No.24)",
+                question: "室町幕府成立当初の「二頭政治」と、1350〜1352年に起こった幕府内部の大規模な内紛「観応の擾乱（かんのうのじょうらん）」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "弟の足利直義が軍事指揮権・恩賞権（主従制的支配権）を握り、兄の足利尊氏が裁判・行政権（統治制的支配権）を担当した。",
+                dummyAnswers: [
+                    "兄の足利尊氏が軍事指揮権・恩賞権（主従制的支配権）を、弟の足利直義が民事裁判・所領安堵権（統治制的支配権）を分担する二頭政治が行われた。",
+                    "観応の擾乱では、尊氏・執事の高師直（こうのもろなお）派と、直義・上杉重能・足利直冬（尊氏の庶長子で直義の養子）派が激しく対立した。",
+                    "尊氏は一時南朝と講和（正平一統）して直義を鎌倉で毒殺し、全国的な動乱が一層長期化した。"
+                ],
+                explanation: "二頭政治では、将軍である兄・足利尊氏が武士との主従関係に基づく「軍事指揮権・恩賞権」を握り、弟・足利直義が引付などを統括する「政務・裁判・所領安堵権」を担当しました。"
+            },
+            {
+                category: "7. 南朝側の抵抗と動乱長期化の背景 (No.24)",
+                question: "南北朝動乱が50年以上にわたり全国的に長期化した背景に関する説明として、誤っているものはどれか？",
+                correctAnswer: "南朝側は一度も九州や東国に拠点を築くことができず、吉野の山中だけで孤立していた。",
+                dummyAnswers: [
+                    "南朝側では北畠親房が常陸で『神皇正統記』を著して南朝の正統性を主張し、九州では征西将軍・懐良親王（かねよししんのう）が勢力を拡大した。",
+                    "武士社会では惣領制が解体して血縁的結合から地縁的結合へと変化し、新興地方武士（国人）が「国人一揆」を結成した。",
+                    "農村でも村落の自治的結合が進展し、「惣（惣村）」が形成された。"
+                ],
+                explanation: "南朝側は劣勢ながらも各地の地方武士と結びつき、東国・近畿の北畠親房や、九州の大宰府を一時制圧した征西将軍・懐良親王（明から「日本国王良懐」として冊封）などが幕府軍と激しく戦いました。"
+            },
+            {
+                category: "8. 守護の権限拡大（刈田狼藉・使節遵行） (No.24)",
+                question: "南北朝動乱期、室町幕府が守護に与えた新たな権限のうち、他人の田畠の稲を勝手に刈り取る不法行為を取り締まる裁判・検断権と、幕府の判決を現地で強制執行する権限の組み合わせはどれか？",
+                correctAnswer: "刈田狼藉（かりたろうぜき）の検断権 ／ 使節遵行（しせつじゅんぎょう）権",
+                dummyAnswers: [
+                    "大犯三ヵ条（たいぼんさんかじょう） ／ 守護請（しゅごうけ）",
+                    "半済令（はんぜいれい） ／ 惣無事令（そうぶじれい）",
+                    "検非違使（けびいし）の職権 ／ 記録所（きろくじょ）の審理権"
+                ],
+                explanation: "鎌倉時代の守護の権限は大犯三ヵ条（大番催促・謀反人・殺害人の逮捕）に限られていましたが、室町幕府は守護に「刈田狼藉の検断権」と「使節遵行権（土地の強制引き渡し）」を与えたため、守護の権限が大きく拡大しました。"
+            },
+            {
+                category: "9. 守護領国制の形成（半済令・守護請・国人の被官化） (No.24)",
+                question: "守護大名が国内に一円的な支配領域を形成する「守護領国制」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1368年の応安の半済令では、皇室領・摂関家領・寺社本所領のすべてを含めて永久に年貢の全額を武士に与えた。",
+                dummyAnswers: [
+                    "半済令は、戦費（兵粮料所）調達のため荘園・公領の年貢の半分を武士に与える法令で、1352年の観応令（近江・美濃・尾張の3国対象）から1368年の応安令で対象地域が拡大し永続化した。",
+                    "守護が荘園領主に一定額の年貢納入を請け負って現地の支配権を握る「守護請」や、国衙機構の吸収、守護段銭・棟別銭の賦課が進んだ。",
+                    "守護は国内の国人（地頭・荘官出身の新興武士）を家臣（被官）として組織化し、自らは原則として京都に居住（在京制）して領国は「守護代」に統治させた。"
+                ],
+                explanation: "1368年の応安の半済令では、禁裏（皇室）御料所・殿下渡領・寺社一円領などを除外しつつ、それ以外の本所領の年貢半分を武士に永続的に与える規定となり、荘園公領制が大きく動揺しました。"
+            },
+            {
+                category: "10. 3代将軍・足利義満の守護弾圧 (No.24)",
+                question: "1368年に3代将軍となった足利義満が、細川頼之の補佐を受けながら強大な守護大名を挑発・弾圧して将軍権力を確立した3つの戦乱と討伐対象の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "明徳の乱（1391年） ―― 大内義弘（おおうちよしひろ）を討つ",
+                dummyAnswers: [
+                    "土岐康行の乱（1390年） ―― 美濃・尾張・伊勢の守護・土岐康行を討つ",
+                    "明徳の乱（1391年） ―― 11カ国の守護を兼ね「六分一殿」と呼ばれた山名氏清を討つ",
+                    "応永の乱（1399年） ―― 堺に拠った西国の有力守護・大内義弘を討つ"
+                ],
+                explanation: "1391年の明徳の乱で討たれたのは山名氏清（山名一族は全国66カ国中11カ国の守護を兼ね「六分一殿」と呼ばれた）です。周防・長門など6カ国の守護であった大内義弘が討たれたのは1399年の応永の乱です。"
+            },
+            {
+                category: "11. 足利義満の全盛期と南北朝合体 (No.24)",
+                question: "足利義満の時代の政治・外交に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1392年、義満の斡旋により北朝の後小松天皇が南朝の後亀山天皇に譲位し、南朝中心の皇統で南北朝合体が実現した。",
+                dummyAnswers: [
+                    "1378年、義満は京都室町に「花の御所（室町殿）」を造営して朝廷の近くに政庁を移し、これが「室町幕府」の名の由来となった。",
+                    "1392年、南朝の後亀山天皇が北朝の後小松天皇に三種の神器を譲る形で南北朝合体が実現した（約60年ぶりの合一）。",
+                    "1394年に武家として平清盛以来の太政大臣に就任して公武の最高権力者となり、1401年には明に遣使して日明国交を開始した。"
+                ],
+                explanation: "1392年の南北朝合体では、南朝の後亀山天皇から北朝の後小松天皇へ神器が譲られ、以後は北朝（持明院統）の天皇が皇位を継承しました（当初の約束であった両統迭立は守られませんでした）。"
+            },
+            {
+                category: "12. 室町幕府の中央機構①：奉公衆と三管領 (No.24)",
+                question: "室町幕府の中央機構において、将軍直轄の軍事力であり全国に散在する御料所（幕府直轄領）の管理も担った武士団と、将軍を補佐して政務を統轄する最高職「管領（かんれい）」に交代で就任した3家（三管領）の正しい組み合わせはどれか？",
+                correctAnswer: "奉公衆（ほうこうしゅう） ／ 三管領（細川・斯波・畠山）",
+                dummyAnswers: [
+                    "御内人（みうちびと） ／ 三管領（赤松・一色・山名）",
+                    "北面の武士 ／ 三管領（細川・山名・京極）",
+                    "奉公衆 ／ 三管領（上杉・今川・大内）"
+                ],
+                explanation: "将軍の直轄軍は「奉公衆」、管領に交代で就任した有力一門守護は「三管領（細川・斯波・畠山）」です。"
+            },
+            {
+                category: "13. 室町幕府の中央機構②：侍所と四職 (No.24)",
+                question: "室町幕府において、京都内外の警備や刑事裁判を担当し、山城国守護を兼務することが多かった「侍所（さむらいどころ）」の長官（所司）に交代で就任した4家（四職）の正しい組み合わせはどれか？",
+                correctAnswer: "赤松・一色・山名・京極",
+                dummyAnswers: [
+                    "細川・斯波・畠山・上杉",
+                    "赤松・細川・山名・大内",
+                    "一色・京極・今川・土岐"
+                ],
+                explanation: "侍所所司に交代で就任したのは「四職（ししき）」と呼ばれる赤松・一色・山名・京極の4氏です（三管領の細川・斯波・畠山と混同しないよう注意しましょう）。"
+            },
+            {
+                category: "14. 室町幕府の地方機構：鎌倉府と諸探題 (No.24)",
+                question: "室町幕府の地方統治機関に関する説明として、誤っているものはどれか？",
+                correctAnswer: "鎌倉府の最高責任者である「鎌倉公方」は上杉氏が世襲し、それを補佐する「関東管領」は足利基氏の子孫が世襲した。",
+                dummyAnswers: [
+                    "鎌倉府は関東8カ国に伊豆・甲斐を加えた10カ国を管轄し、初代鎌倉公方には尊氏の子・足利基氏が就任して以後子孫が世襲した。",
+                    "鎌倉公方を補佐する「関東管領」は上杉氏が世襲したが、のちに鎌倉公方と関東管領（および京都の将軍）の対立が深まった。",
+                    "九州には「九州探題」が置かれて今川了俊らが南朝勢力を平定したが、了俊の解任後は衰退し、東北には奥州探題・羽州探題が置かれた。"
+                ],
+                explanation: "鎌倉公方は足利基氏（尊氏の次男・義詮の弟）の子孫が世襲し、その補佐役である関東管領を「上杉氏」が世襲しました。"
+            },
+            {
+                category: "15. 室町幕府の財政基盤と諸税 (No.24)",
+                question: "政所（執事は伊勢氏世襲）が管理した室町幕府の財政収入に関する説明として、誤っているものはどれか？",
+                correctAnswer: "御料所からの年貢収入だけで幕府財政が完全に賄われていたため、商工業者や金融業者への課税は一切行われなかった。",
+                dummyAnswers: [
+                    "幕府の直轄領である「御料所（ごりょうしょ）」は奉公衆が管理・徴収し、守護からは「分担金（公用銭など）」を徴収した。",
+                    "臨時の土地税である「段銭（たんせん）」や家屋税の「棟別銭（むなべつせん）」を諸国に賦課した。",
+                    "京都の金融業者（高利貸・質屋）に課す「土倉役（どそうやく）」や醸造業者に課す「酒屋役（さかややく）」、関所の「関銭」、港の「津料」などの流通・商業税が重要な財源となった。"
+                ],
+                explanation: "室町幕府は鎌倉幕府に比べて直轄領（御料所）が少なかったため、貨幣経済の発達を背景に、京都の土倉役・酒屋役や関銭・津料・抽分銭・分一銭といった商業・金融・貿易への課税に大きく依存していました。"
+            },
+            {
+                category: "16. 室町幕府の特殊な税制用語 (No.24)",
+                question: "室町幕府が徴収した次の税・手数料の名称と内容の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "抽分銭（ちゅうぶんせん） ―― 徳政令発布の際に、債務者または債権者から徴収した手数料",
+                dummyAnswers: [
+                    "抽分銭（ちゅうぶんせん） ―― 日明貿易（勘合貿易）の請負商人から貿易利益の1割（10%）を徴収した税",
+                    "分一銭（ぶいちせん） ―― 徳政令公布に際し、債権放棄または債務免除の手数料として債務者・債権者から徴収した手数料",
+                    "間別銭（けんべつせん：地子銭） ―― 京都の通りに面した宅地の間口の幅に応じて賦課した宅地税"
+                ],
+                explanation: "「抽分銭」は日明貿易（勘合貿易）の請負商人から利益の1割を徴収した税であり、徳政令発布の際の手数料は「分一銭（分一徳政令など）」です。"
+            },
+            {
+                category: "17. 南北朝～室町初期の重要出来事の時系列 (No.24)",
+                question: "次の4つの出来事を年代の古い順に正しく並べたものはどれか？\n① 観応の擾乱が始まる　② 建武の新政が始まる　③ 南北朝の合体が実現する　④ 明徳の乱が起こる",
+                correctAnswer: "② → ① → ④ → ③",
+                dummyAnswers: [
+                    "② → ④ → ① → ③",
+                    "① → ② → ③ → ④",
+                    "② → ① → ③ → ④"
+                ],
+                explanation: "②建武の新政開始（1333年）→ ①観応の擾乱開始（1350年）→ ④明徳の乱（1391年・山名氏清討伐）→ ③南北朝の合体（1392年・後亀山天皇→後小松天皇）の順です。"
+            },
+            {
+                category: "18. 鎌倉幕府と室町幕府の機構比較 (No.24)",
+                question: "鎌倉幕府と室町幕府の機構・特徴を比較した記述として、正しいものはどれか？",
+                correctAnswer: "鎌倉幕府は東国武士を基盤に鎌倉に置かれたが、室町幕府は守護大名の連合政権的性格を持ち京都の室町に政庁を置いた。",
+                dummyAnswers: [
+                    "鎌倉幕府の「管領」は北条氏が独占し、室町幕府の「執権」は三管領が交代で務めた。",
+                    "鎌倉幕府には所領訴訟を扱う機関がなかったが、室町幕府で初めて「引付」が設置された。",
+                    "室町幕府の「侍所」は将軍家の家政・財政のみを扱い、京都の治安維持は一切行わなかった。"
+                ],
+                explanation: "鎌倉幕府の最高補佐役は「執権（北条氏）」、室町幕府の最高補佐役は「管領（三管領：細川・斯波・畠山）」です。また室町幕府は京都に置かれ、守護大名との連合政権的性格を強く持っていました。"
+            },
+            {
+                category: "19. 建武の新政における地方・中央の役職 (No.24)",
+                question: "建武の新政期に設置された機関と、その中心人物の組み合わせとして正しいものはどれか？",
+                correctAnswer: "鎌倉将軍府：足利直義・成良親王 ／ 陸奥将軍府：北畠顕家・義良親王",
+                dummyAnswers: [
+                    "鎌倉将軍府：北畠顕家・義良親王 ／ 陸奥将軍府：足利直義・成良親王",
+                    "鎌倉将軍府：足利基氏・上杉憲顕 ／ 陸奥将軍府：今川了俊・懐良親王",
+                    "鎌倉将軍府：新田義貞・護良親王 ／ 陸奥将軍府：楠木正成・北畠親房"
+                ],
+                explanation: "建武の新政では東国・奥羽の武士を統制するため、鎌倉に成良親王と足利直義を長とする「鎌倉将軍府」、陸奥（多賀城）に義良親王（のちの後村上天皇）と北畠顕家を長とする「陸奥将軍府」が設置されました。"
+            },
+            {
+                category: "20. プリントNo.24 総合正誤判定 (No.24)",
+                question: "南北朝時代から室町幕府成立期に関する次の記述のうち、正しいものはどれか？",
+                correctAnswer: "足利尊氏と弟・直義の対立（観応の擾乱）に乗じて、南朝勢力は一時京都を奪還するなど動乱を全国化させた。",
+                dummyAnswers: [
+                    "1338年に征夷大将軍に就任した足利尊氏は、ただちに南北朝を統一して平穏な時代を築いた。",
+                    "守護大名は自らの領国に常に土着して居住し、京都へ上ることは固く禁じられていた。",
+                    "五山官銭や五山献上銭は、鎌倉幕府が御家人から徴収した軍役免除税である。"
+                ],
+                explanation: "尊氏と直義の対立（観応の擾乱）によって幕府側が分裂したため、南朝が息を吹き返して南北朝動乱は約60年間にわたって長期化しました。なお、守護大名は原則在京制であり、五山官銭・五山献上銭は室町幕府が禅宗五山寺院から徴収した財政収入です。"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-amber-50 hover:border-amber-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-indigo-800 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-800 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-amber-50', 'hover:border-amber-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：南北朝・室町幕府マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！両統迭立・鎌倉幕府滅亡・建武の新政から、観応の擾乱・守護領国制・足利義満の守護弾圧と南北朝合体・幕府機構と財政まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-800 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！建武の新政や観応の擾乱、守護領国制・三管領四職・幕府の財政など重要事項がしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-blue-100 text-blue-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント24要点まとめ」ボタンから、足利義満の守護弾圧年表や三管領・四職・幕府財政を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.24をもう一度チェック！鎌倉幕府滅亡→建武の新政→南北朝動乱と観応の擾乱→守護領国制→義満の全盛期と幕府機構の順に整理して再挑戦しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
